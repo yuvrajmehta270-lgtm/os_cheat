@@ -1,0 +1,80 @@
+
+public class Scheduling {
+
+    // FCFS Scheduling
+    static void fcfs(int[] burst) {
+        int n = burst.length;
+        int[] waiting = new int[n];
+        int[] turnaround = new int[n];
+
+        waiting[0] = 0;
+
+        for (int i = 1; i < n; i++) {
+            waiting[i] = waiting[i - 1] + burst[i - 1];
+        }
+
+        for (int i = 0; i < n; i++) {
+            turnaround[i] = waiting[i] + burst[i];
+        }
+
+        System.out.println("\n--- FCFS Scheduling ---");
+        System.out.println("Process\tBurst\tWaiting\tTurnaround");
+
+        for (int i = 0; i < n; i++) {
+            System.out.println("P" + (i + 1) + "\t" +
+                    burst[i] + "\t" + waiting[i] + "\t" + turnaround[i]);
+        }
+    }
+
+    // SJF Scheduling (Non-Preemptive)
+    static void sjf(int[] burst) {
+        int n = burst.length;
+        int[] process = new int[n];
+        int[] waiting = new int[n];
+        int[] turnaround = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            process[i] = i + 1;
+        }
+
+        // Sort burst times in ascending order
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = i + 1; j < n; j++) {
+                if (burst[i] > burst[j]) {
+                    int temp = burst[i];
+                    burst[i] = burst[j];
+                    burst[j] = temp;
+
+                    int tempP = process[i];
+                    process[i] = process[j];
+                    process[j] = tempP;
+                }
+            }
+        }
+
+        waiting[0] = 0;
+
+        for (int i = 1; i < n; i++) {
+            waiting[i] = waiting[i - 1] + burst[i - 1];
+        }
+
+        for (int i = 0; i < n; i++) {
+            turnaround[i] = waiting[i] + burst[i];
+        }
+
+        System.out.println("\n--- SJF Scheduling ---");
+        System.out.println("Process\tBurst\tWaiting\tTurnaround");
+
+        for (int i = 0; i < n; i++) {
+            System.out.println("P" + process[i] + "\t" +
+                    burst[i] + "\t" + waiting[i] + "\t" + turnaround[i]);
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] burst = {6, 2, 8, 3};
+
+        fcfs(burst.clone());
+        sjf(burst.clone());
+    }
+}
